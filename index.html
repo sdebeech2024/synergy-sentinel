@@ -24,6 +24,8 @@
     --accent-purple-glow: rgba(102,126,234,0.12);
     --accent-amber: #e67e22;
     --accent-amber-glow: rgba(230,126,34,0.12);
+    --accent-blue: #3498db;
+    --accent-blue-glow: rgba(52,152,219,0.12);
   }
 
   body {
@@ -70,7 +72,7 @@
   .container {
     position: relative;
     z-index: 1;
-    max-width: 720px;
+    max-width: 780px;
     margin: 0 auto;
     padding: 80px 24px 60px;
     display: flex;
@@ -121,7 +123,7 @@
     font-size: 16px;
     color: var(--text-muted);
     text-align: center;
-    max-width: 440px;
+    max-width: 480px;
     line-height: 1.6;
     margin-bottom: 56px;
     animation: fadeDown 0.6s ease-out 0.3s both;
@@ -129,8 +131,8 @@
 
   .cards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     width: 100%;
     margin-bottom: 64px;
     animation: fadeUp 0.7s ease-out 0.4s both;
@@ -140,7 +142,7 @@
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 20px;
-    padding: 36px 28px;
+    padding: 32px 24px;
     text-decoration: none;
     color: inherit;
     transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -165,6 +167,9 @@
   .card.pm::before {
     background: linear-gradient(135deg, rgba(230,126,34,0.04), transparent 60%);
   }
+  .card.queue::before {
+    background: linear-gradient(135deg, rgba(52,152,219,0.04), transparent 60%);
+  }
 
   .card:hover {
     border-color: var(--border-hover);
@@ -181,7 +186,7 @@
     align-items: center;
     justify-content: center;
     font-size: 20px;
-    margin-bottom: 24px;
+    margin-bottom: 20px;
   }
 
   .card.employee .card-icon {
@@ -191,6 +196,10 @@
   .card.pm .card-icon {
     background: var(--accent-amber-glow);
     border: 1px solid rgba(230,126,34,0.15);
+  }
+  .card.queue .card-icon {
+    background: var(--accent-blue-glow);
+    border: 1px solid rgba(52,152,219,0.15);
   }
 
   .card-label {
@@ -202,9 +211,10 @@
   }
   .card.employee .card-label { color: var(--accent-green); }
   .card.pm .card-label { color: var(--accent-amber); }
+  .card.queue .card-label { color: var(--accent-blue); }
 
   .card-title {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.5px;
     margin-bottom: 10px;
@@ -230,6 +240,7 @@
   }
   .card.employee .card-action { color: var(--accent-green); }
   .card.pm .card-action { color: var(--accent-amber); }
+  .card.queue .card-action { color: var(--accent-blue); }
   .card:hover .card-action { gap: 12px; }
 
   .card-action .arrow {
@@ -312,7 +323,7 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  @media (max-width: 580px) {
+  @media (max-width: 680px) {
     .container { padding: 48px 20px 40px; }
     .cards { grid-template-columns: 1fr; gap: 16px; }
     .features { grid-template-columns: 1fr; }
@@ -335,7 +346,7 @@
 
   <h1>Synergy Sentinel</h1>
 
-  <p class="subtitle">Autonomous work plan analysis. Submit your daily plan or manage project goals — AI handles alignment scoring and redundancy detection.</p>
+  <p class="subtitle">Autonomous work plan analysis. Submit your daily plan, manage project goals, or review flagged submissions — AI handles alignment scoring and redundancy detection.</p>
 
   <div class="cards">
     <a href="https://bellapisaturo.app.n8n.cloud/form/2ff9287f-9559-402b-bd0d-2b4703034286" class="card employee" target="_blank" rel="noopener">
@@ -356,6 +367,17 @@
       <div class="card-desc">Add or modify project goals and priorities that the AI scores submissions against.</div>
       <div class="card-action">
         <span>Open form</span>
+        <span class="arrow">&rarr;</span>
+      </div>
+    </a>
+
+    <a href="https://airtable.com/invite/l?inviteId=invq40kX2n2lY8cxI&inviteToken=4e000b9a843355bbbec515350f1074381059aa7c6d9daed2030d00b56be12264&utm_medium=email&utm_source=product_team&utm_content=transactional-alerts" class="card queue" target="_blank" rel="noopener">
+      <div class="card-icon">&#9776;</div>
+      <div class="card-label">Manager</div>
+      <div class="card-title">Review queue</div>
+      <div class="card-desc">View flagged work plans that need review, revision, or reassignment.</div>
+      <div class="card-action">
+        <span>Open queue</span>
         <span class="arrow">&rarr;</span>
       </div>
     </a>
